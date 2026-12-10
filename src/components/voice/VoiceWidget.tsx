@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { contact } from "@/lib/brand";
 import { ASSISTANT_NAME, IDLE_TIMEOUT_MS, MAX_SESSION_MS } from "@/lib/voice/protocol";
@@ -103,6 +104,9 @@ function CloseIcon({ className }: { className?: string }) {
 }
 
 /* ---------------------------------------------------------------- widget */
+
+/** Luna's face, cropped from public/glyph-image.png (192px square). */
+const LUNA_FACE = "/images/luna.webp";
 
 const RING = "outline-none focus-visible:ring-2 focus-visible:ring-sacred focus-visible:ring-offset-2 focus-visible:ring-offset-ink";
 const EASE = "ease-[cubic-bezier(0.22,1,0.36,1)]";
@@ -338,9 +342,20 @@ export default function VoiceWidget() {
             <MicIcon className={`size-5 transition-colors duration-300 ${state === "error" ? "text-sacred" : "group-hover:text-sacred"}`} />
           )}
         </span>
-        <span aria-hidden className={`hidden pr-5 font-sans text-sm font-medium whitespace-nowrap ${open ? "" : "lg:block"}`}>
-          Talk to {ASSISTANT_NAME}
-        </span>
+        {/* Luna's face, beside the mic, while the panel is closed. Decorative:
+            the button's aria-label names her. 7px inside the border on the
+            top, bottom and right, so it sits evenly in the 56px bar. */}
+        {open ? null : (
+          <span aria-hidden className="block pr-1.75">
+            <Image
+              src={LUNA_FACE}
+              alt=""
+              width={40}
+              height={40}
+              className="block size-10 rounded-full bg-ink-700 object-cover ring-1 ring-white/20 transition-shadow duration-300 group-hover:ring-sacred"
+            />
+          </span>
+        )}
       </button>
     </div>
   );

@@ -33,3 +33,18 @@ before/after reveal built from hero frames 1 and 336 on 2026-12-03, at the
 client's request. It is stock too, so it has no caption and its alt text calls
 it only a finished home; swap in a completed Sacred Innovations build when one is
 photographed.
+
+## Project photography (`images/projects/`)
+
+Sacred Innovations' own project photographs and film posters, downloaded from
+the portfolio page of the client's previous website
+(sacred-innovations.com/portfolio, captured 10 Dec 2026) and re-encoded as
+WebP (longest side 2400px or less) for `/projects`. Same subjects, captions and
+alt text as on that page. `command-center-hero.webp` is a 16:10 crop of
+`command-center-finished.webp` for the page's hero.
+
+## Voice assistant (`images/luna.webp`)
+
+Luna's face on the voice assistant's launcher button: a 192px square crop of
+the face in `public/glyph-image.png` (the portrait of the woman who also
+appears in the home page hero), re-encoded as WebP.

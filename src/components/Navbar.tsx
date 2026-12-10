@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { brand, contact, estimatePath, guidePages, heroEntry, nav, servicePages } from "@/lib/brand";
+import { brand, contact, estimatePath, heroEntry, nav, servicePages } from "@/lib/brand";
 
 function PhoneIcon({ className }: { className?: string }) {
   return (
@@ -40,21 +40,25 @@ function Chevron({ className }: { className?: string }) {
 
 const SERVICES = "/services";
 const pad = (i: number) => String(i + 1).padStart(2, "0");
-/** Everything the Services menu lists: the service pages, then the guide pages. */
-const menuPages = [...servicePages, ...guidePages];
+/**
+ * Everything the Services menu lists: the service pages. The guide pages
+ * (guidePages in lib/brand) are left out on purpose: they stay live and are
+ * linked from the footer, but not from the navigation.
+ */
+const menuPages = servicePages;
 
 /**
  * The site-wide navigation bar, rendered once by the root layout so every
  * route gets the same bar: logo, links, phone button, estimate button and,
  * below lg, the menu button that opens the same links as a panel.
  *
- * The three links sit in the bar from lg (1024px), the width at which both
+ * The four links sit in the bar from lg (1024px), the width at which both
  * buttons fit beside them; below that they live in the menu panel, and the
  * phone button (from sm) stays in the bar.
  *
- * Services also opens the service detail pages and, after a rule, the
- * guide pages: a dropdown beside the link on desktop (pointer, click or
- * keyboard), and a sub-list under it in the menu panel.
+ * Services also opens the service detail pages: a dropdown beside the link
+ * on desktop (pointer, click or keyboard), and a sub-list under it in the
+ * menu panel.
  */
 export default function Navbar() {
   const pathname = usePathname();
@@ -280,12 +284,8 @@ export default function Navbar() {
                   <ul className="grid w-[33rem] grid-cols-2 gap-x-2 border border-white/10 bg-ink p-3 shadow-[0_28px_60px_-24px_rgb(0_0_0/0.7)]">
                     {menuPages.map((page, i) => {
                       const here = pathname === page.href;
-                      const guide = i >= servicePages.length;
                       return (
-                        <li
-                          key={page.href}
-                          className={guide ? `col-span-2 ${i === servicePages.length ? "mt-2 border-t border-white/10 pt-2" : ""}` : undefined}
-                        >
+                        <li key={page.href}>
                           <a
                             href={page.href}
                             aria-current={here ? "page" : undefined}
@@ -416,10 +416,7 @@ export default function Navbar() {
                   {menuPages.map((page, i) => {
                     const here = pathname === page.href;
                     return (
-                      <li
-                        key={page.href}
-                        className={i === servicePages.length ? "mt-2 border-t border-white/10 pt-2" : undefined}
-                      >
+                      <li key={page.href}>
                         <a
                           href={page.href}
                           aria-current={here ? "page" : undefined}
