@@ -198,7 +198,7 @@ export default function Navbar() {
             scroll sequence starts from the top as on a first visit. */}
         {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
         <a
-          href="/#hero"
+          href="/"
           aria-label={`${brand.name} home`}
           className="flex shrink-0 items-center gap-3"
         >
