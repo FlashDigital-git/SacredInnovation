@@ -162,6 +162,7 @@ export const footerNav = [
   { href: "/#areas", label: "Service area" },
   { href: "/#faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
+  { href: "/sitemap", label: "Sitemap" },
 ] as const;
 
 /** Where every "Request a Project Estimate" button leads: the contact page's form. */
