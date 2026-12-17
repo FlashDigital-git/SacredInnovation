@@ -21,29 +21,17 @@ export const brand = {
   region: "North Houston",
 } as const;
 
-/** Narrative phases mapped to what the frame sequence actually shows. */
-export type Phase = {
-  id: string;
-  /** Scroll range, 0–1, across the pinned hero. */
-  range: readonly [number, number];
-  eyebrow: string;
-  headline: string;
-  sub?: string;
-};
-
 /**
- * Hero entry copy. Supplied verbatim by the client and reproduced
- * character-for-character — do not rewrite, reflow or re-punctuate.
- * `npm run verify:copy` checks these strings against copy/hero.txt.
+ * The hero's entry panel and the site-wide action labels. The labels were
+ * supplied verbatim by the client and are reproduced character-for-character
+ * — do not rewrite, reflow or re-punctuate; `npm run verify:copy` checks them
+ * against copy/hero.json. They label the navbar's, footer's and contact
+ * page's buttons. The hero's H1 is the home page's own copy and lives in
+ * src/content/home.json with the rest of that page.
  */
 export const heroEntry = {
-  /** Scroll range, 0–1, matching the old first phase. */
-  range: [0.0, 0.2] as readonly [number, number],
-  headline: "The Best Home Builders Worldwide, Built Around Your Needs",
-  paragraphs: [
-    "Does your home need more storage, a better layout, updated finishes, or repairs that have been waiting too long? A custom home renovation should address the way you use your space. Sacred Innovations helps Conroe homeowners plan practical improvements around their priorities and budget.",
-    "You do not need a finished design to get started. Share a few photos, your property ZIP code, and a short description of the work. We can discuss the next step and whether the project fits our services.",
-  ],
+  /** Scroll range, 0–1, of the entry panel (the H1) across the pinned hero. */
+  range: [0.0, 1.0] as readonly [number, number],
   primaryCta: "Request a Project Estimate",
   phoneCta: "Call (936) 703-8460",
 } as const;
@@ -73,38 +61,6 @@ export function estimateHref(): string {
   return contact.phoneHref;
 }
 
-/** Narrative phases that follow the entry panel. */
-export const heroPhases: readonly Phase[] = [
-  {
-    id: "clarity",
-    range: [0.2, 0.45],
-    eyebrow: "01 — Clarity before commitment",
-    headline: "Settled before\nit begins.",
-    sub: "Scope, exclusions, selections and decision makers defined before the work depends on them.",
-  },
-  {
-    id: "craft",
-    range: [0.45, 0.7],
-    eyebrow: "02 — Craftsmanship with intention",
-    headline: "Built for the way\nthe room is used.",
-    sub: "Custom cabinetry, built-ins and finishes detailed around real daily use.",
-  },
-  {
-    id: "evidence",
-    range: [0.7, 0.9],
-    eyebrow: "03 — Accountability through evidence",
-    headline: "Every transition,\nfit and finish.",
-    sub: "Reviewed before closeout, with an honest record of what is complete and what remains.",
-  },
-  {
-    id: "signature",
-    range: [0.9, 1.0],
-    eyebrow: "Conroe · The Woodlands · Montgomery · Willis · Spring",
-    headline: "Make your space,\nSacred.",
-    sub: brand.invitation,
-  },
-] as const;
-
 /**
  * The navigation bar's links, the same in the desktop bar and the mobile
  * menu on every page: the four pages. The logo links home.
@@ -127,7 +83,7 @@ export const servicePages = [
   { id: "kitchen", href: "/kitchen-remodeling-usa", label: "Kitchen Remodeling" },
   { id: "bathroom", href: "/bathroom-remodeling-worldwide", label: "Bathroom Remodeling" },
   { id: "tile", href: "/tile-installation-conroe-tx", label: "Tile Installation" },
-  { id: "cabinet", href: "/custom-cabinetry-built-ins", label: "Cabinet Installation" },
+  { id: "cabinet", href: "/cabinet-installation-services-in-worldwide", label: "Cabinet Installation" },
   { id: "deck", href: "/services/decks-fences-outdoor-living", label: "Deck and Fencing" },
 ] as const;
 

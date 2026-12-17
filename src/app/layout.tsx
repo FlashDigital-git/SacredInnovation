@@ -5,7 +5,7 @@ import VoiceWidget from "@/components/voice/VoiceWidget";
 import { brand } from "@/lib/brand";
 import { framePath, PRIORITY_COUNT } from "@/lib/frames";
 import { siteUrl } from "@/lib/site";
-import seo from "@/content/seo.json";
+import home from "@/content/home.json";
 import "./globals.css";
 
 /* Section 08 / FONTS — DM Serif Display for display, DM Sans for body. */
@@ -26,12 +26,13 @@ export const metadata: Metadata = {
   /* The host comes from NEXT_PUBLIC_SITE_URL (see lib/site.ts); every path
      in the metadata stays relative. */
   metadataBase: siteUrl(),
-  /* Title and description come straight from the SEO content document. */
+  /* Title and description: the home page document's meta title and meta
+     description (src/content/home.json), the defaults for every page. */
   title: {
-    default: seo.meta.title,
+    default: home.meta.title,
     template: `%s — ${brand.name}`,
   },
-  description: seo.meta.description,
+  description: home.meta.description,
   applicationName: brand.name,
   keywords: [
     "renovation",
@@ -45,16 +46,16 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     type: "website",
-    title: seo.meta.title,
-    description: seo.meta.description,
+    title: home.meta.title,
+    description: home.meta.description,
     siteName: brand.name,
     locale: "en_US",
     images: [{ url: "/poster.jpg", width: 1280, height: 720, alt: brand.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: seo.meta.title,
-    description: seo.meta.description,
+    title: home.meta.title,
+    description: home.meta.description,
     images: ["/poster.jpg"],
   },
   icons: {

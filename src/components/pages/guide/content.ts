@@ -34,6 +34,8 @@ export type GuideKind = "stack" | "index" | "why" | "steps" | "rows" | "areas" |
 
 export type GuideSection = {
   _kind: GuideKind;
+  /** The section's anchor, where other pages already link to it ("/#faq"); otherwise it comes from the heading. */
+  _id?: string;
   /** Photos, in order: one per service (index, track) or one for the section (prose). */
   _images?: PhotoKey[];
   heading: string;

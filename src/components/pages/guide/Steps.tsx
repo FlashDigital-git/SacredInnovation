@@ -43,7 +43,11 @@ export default function Steps({
   copy: Copy;
 }) {
   const { steps, before, after } = stepsOf(section.blocks);
-  const cols = steps.length >= 5 ? "lg:grid-cols-5" : steps.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
+  // Up to five steps share one row; more are split into even rows (six: two
+  // rows of three), each with its own line, so no row is left with one step.
+  const perRow = steps.length > 5 ? Math.ceil(steps.length / Math.ceil(steps.length / 5)) : steps.length;
+  const rows = Array.from({ length: Math.ceil(steps.length / perRow) }, (_, r) => steps.slice(r * perRow, (r + 1) * perRow));
+  const cols = perRow >= 5 ? "lg:grid-cols-5" : perRow === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3";
   const tone = dark(bg) ? "dark" : "light";
 
   return (
@@ -67,43 +71,48 @@ export default function Steps({
           </div>
         </div>
 
-        <div className="mt-16 lg:mt-24">
-          <StepsLine>
-            <ol className={`grid gap-12 lg:gap-8 ${cols}`}>
-              {steps.map((s, i) => (
-                <li key={s.label + s.title} data-step className="gd-step relative pl-10 lg:pl-0">
-                  {/* Numeral: an outline, and a red copy that fills it from the bottom */}
-                  <span aria-hidden className="relative block font-display text-[clamp(4rem,6.5vw,6rem)] leading-none tabular-nums">
-                    <span className="block text-transparent [-webkit-text-stroke:1px_rgb(11_11_11/0.28)]">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="gd-num-fill absolute inset-0 block text-sacred">{String(i + 1).padStart(2, "0")}</span>
-                  </span>
-                  {/* Marker on the line */}
-                  <span aria-hidden className="gd-step-dot absolute top-1.5 left-0 block size-[11px] bg-sacred lg:top-[calc(7.25rem-5px)]" />
-                  <div className="gd-step-body mt-6 lg:mt-12 lg:pr-4">
-                    {s.title ? (
-                      <h3 className="font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-snug text-balance">
-                        <span className="mb-3 block font-sans text-[0.6875rem] font-medium tracking-[0.22em] text-sacred uppercase">{s.label}</span>{" "}
-                        {s.title}
-                      </h3>
-                    ) : (
-                      <p className="font-sans text-[0.6875rem] font-medium tracking-[0.22em] text-sacred uppercase">{s.label}</p>
-                    )}
-                    <p className={`mt-3 font-sans text-[0.9375rem] leading-relaxed text-pretty ${body(bg)}`}>
-                      {s.lead ? (
-                        <>
-                          <strong className={`mb-2 block font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-snug font-normal ${dark(bg) ? "text-white" : "text-ink"}`}>
-                            {s.lead}
-                          </strong>{" "}
-                        </>
-                      ) : null}
-                      <Rich text={s.text} copy={copy} tone={tone} />
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </StepsLine>
-        </div>
+        {rows.map((row, r) => (
+          <div key={r} className={r ? "mt-16 lg:mt-20" : "mt-16 lg:mt-24"}>
+            <StepsLine>
+              <ol start={r * perRow + 1} className={`grid gap-12 lg:gap-8 ${cols}`}>
+                {row.map((s, k) => {
+                  const i = r * perRow + k;
+                  return (
+                    <li key={s.label + s.title} data-step className="gd-step relative pl-10 lg:pl-0">
+                      {/* Numeral: an outline, and a red copy that fills it from the bottom */}
+                      <span aria-hidden className="relative block font-display text-[clamp(4rem,6.5vw,6rem)] leading-none tabular-nums">
+                        <span className="block text-transparent [-webkit-text-stroke:1px_rgb(11_11_11/0.28)]">{String(i + 1).padStart(2, "0")}</span>
+                        <span className="gd-num-fill absolute inset-0 block text-sacred">{String(i + 1).padStart(2, "0")}</span>
+                      </span>
+                      {/* Marker on the line */}
+                      <span aria-hidden className="gd-step-dot absolute top-1.5 left-0 block size-[11px] bg-sacred lg:top-[calc(7.25rem-5px)]" />
+                      <div className="gd-step-body mt-6 lg:mt-12 lg:pr-4">
+                        {s.title ? (
+                          <h3 className="font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-snug text-balance">
+                            <span className="mb-3 block font-sans text-[0.6875rem] font-medium tracking-[0.22em] text-sacred uppercase">{s.label}</span>{" "}
+                            {s.title}
+                          </h3>
+                        ) : (
+                          <p className="font-sans text-[0.6875rem] font-medium tracking-[0.22em] text-sacred uppercase">{s.label}</p>
+                        )}
+                        <p className={`mt-3 font-sans text-[0.9375rem] leading-relaxed text-pretty ${body(bg)}`}>
+                          {s.lead ? (
+                            <>
+                              <strong className={`mb-2 block font-display text-[clamp(1.25rem,1.7vw,1.5rem)] leading-snug font-normal ${dark(bg) ? "text-white" : "text-ink"}`}>
+                                {s.lead}
+                              </strong>{" "}
+                            </>
+                          ) : null}
+                          <Rich text={s.text} copy={copy} tone={tone} />
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </StepsLine>
+          </div>
+        ))}
 
         {after.map((b, i) =>
           "p" in b ? (

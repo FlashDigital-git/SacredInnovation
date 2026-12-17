@@ -15,17 +15,39 @@ npm run dev     # http://localhost:3000
 npm run build   # production build (fully static)
 npm run start
 
-npm run verify:copy   # asserts the client-supplied hero strings are verbatim
+npm run verify:home   # asserts the home page copy is the client's PDF, word for word
+npm run verify:copy   # asserts the client-supplied action labels are verbatim
 ```
 
-## Verbatim hero copy
+## Home page copy (word for word)
 
-`copy/hero.json` holds the client-supplied hero strings exactly as given — the
-H1, both body paragraphs and both CTA labels. `npm run verify:copy` asserts each
-one appears character-for-character in `src/lib/brand.ts`, so a stray reflow,
-a smart quote or a well-meaning rewording fails loudly instead of shipping.
+Every word on the home page between the navbar and the footer comes from the
+client's PDF *Reliable Home Builder worldwide* — nothing added, nothing left
+out, in the document's order. `copy/home-source.txt` is the text extracted from
+that PDF; `src/content/home.json` is what the page renders (the hero's H1, the
+opening paragraphs, every section and the closing band), plus the document's
+meta title and description, which the root layout uses.
 
-**`copy/hero.json` is the source of truth.** If the copy needs to change, edit
+`npm run verify:home` checks `home.json` against the extracted text in both
+directions: every string verbatim and in order, and no part of the document
+missing. **`home.json` is the source of truth** — edit it, never the components.
+Keys starting with `_` are presentation only (section layout, photos, which
+phrases the PDF sets in bold) and carry no copy.
+
+Below the hero the page uses the guide pages' section layouts
+(`src/components/pages/guide/`), composed by
+`src/components/pages/home/HomeContent.tsx`, which only uses layouts that render
+every block they are given. Their styles are imported by `src/app/page.tsx`.
+
+## Verbatim action labels
+
+`copy/hero.json` holds the client-supplied action labels exactly as given —
+"Request a Project Estimate" and "Call (936) 703-8460", used by the navbar,
+footer and contact page. `npm run verify:copy` asserts each one appears
+character-for-character in `src/lib/brand.ts`, so a stray reflow, a smart quote
+or a well-meaning rewording fails loudly instead of shipping.
+
+**`copy/hero.json` is the source of truth.** If a label needs to change, edit
 that file and then the code to match — never the other way round. Run the check
 in CI alongside `tsc` and `eslint`.
 
@@ -90,20 +112,17 @@ math (with the focal point biased upward on portrait viewports), and one paint p
 animation frame via a coalescing `requestAnimationFrame`. Redundant draws are
 skipped when the rounded frame index has not changed.
 
-### Narrative phases
+### Hero text
 
-Each phase is keyed to what the footage is actually doing — verified frame by frame.
-
-| Range | Footage | Message |
-| --- | --- | --- |
-| 0–20% | Gut stage: exposed brick, open framing, crew working | Entry panel — H1, body copy, both CTAs |
-| 20–45% | Framing closed in, trim set, surfaces prepared | Settled before it begins. |
-| 45–70% | Finished hallway, custom built-ins, integrated lighting | Built for the way the room is used. |
-| 70–90% | Great room reveal: island, pendants, staircase | Every transition, fit and finish. |
-| 90–100% | Close on the Sacred mark | Make your space, Sacred. |
+The hero's only text is the document's H1 (from `src/content/home.json`), which
+holds for the whole sequence. The narrative phases that used to follow it
+("Settled before it begins." …), the "Custom Home Builders" badge label and the
+"Scroll" cue label were removed with the old copy: the page carries no words but
+the document's. The phase machinery in `HeroScrollytelling.tsx` still handles
+more than one phase if any are added back.
 
 **Reduced motion:** the hero collapses to `100svh`, loads three frames instead of
-198, paints frame 150 statically and shows the hook with no scrub. All other
+198, paints frame 150 statically and shows the H1 with no scrub. All other
 motion on the page is disabled in CSS and in JS.
 
 ---
@@ -308,6 +327,13 @@ The only client components on the page are `Navbar`, `HeroScrollytelling`
 and `ScrollReveal`.
 
 ## SEO content
+
+> **No longer the home page's copy.** The home page now renders
+> `src/content/home.json` (see "Home page copy" above). `seo.json` is still read
+> for the footer's and HTML sitemap's service-area cities, the home page's
+> `areaServed` structured data and the voice assistant's knowledge. The old
+> home page sections described below (`src/components/sections/*Section.tsx`
+> apart from `SacredFooter`) are no longer rendered anywhere.
 
 `src/content/seo.json` holds the below-the-fold copy verbatim from the client's
 SEO PDF, and the sections import it directly — one copy of every string, so the

@@ -8,7 +8,7 @@
       "2. Kitchen Restoration and Remodeling": "/kitchen-remodeling-usa",
       "3. Bathroom Restoration and Remodeling": "/bathroom-remodeling-worldwide",
       "4. Flooring, Tile and Interior Restoration": "/tile-installation-conroe-tx",
-      "5. Custom Cabinetry and Built-In Improvements": "/custom-cabinetry-built-ins",
+      "5. Custom Cabinetry and Built-In Improvements": "/cabinet-installation-services-in-worldwide",
       "6. Outdoor Living and Exterior Improvements": "/services/decks-fences-outdoor-living",
       "7. Handyman and Smart Home Improvements": "/services#handyman-repairs-and-home-improvements",
       "8. Commercial and Business Property Improvements": "/services#commercial-renovations"
@@ -584,7 +584,7 @@
       "Kitchen Remodeling": "/kitchen-remodeling-usa",
       "Bathroom Remodeling": "/bathroom-remodeling-worldwide",
       "Flooring, Tile, Painting, and Drywall": "/tile-installation-conroe-tx",
-      "Custom Cabinetry, Built-Ins, and Flex Rooms": "/custom-cabinetry-built-ins",
+      "Custom Cabinetry, Built-Ins, and Flex Rooms": "/cabinet-installation-services-in-worldwide",
       "Decks, Fences, and Outdoor Living": "/services/decks-fences-outdoor-living",
       "Handyman Repairs and Property Improvements": "/services#handyman-repairs-and-home-improvements"
     },
@@ -805,7 +805,7 @@
       "Kitchen Remodeling": "/kitchen-remodeling-usa",
       "Bathroom Remodeling": "/bathroom-remodeling-worldwide",
       "Flooring, Tile, Painting, and Drywall": "/tile-installation-conroe-tx",
-      "Custom Cabinetry, Built-Ins, and Flex Rooms": "/custom-cabinetry-built-ins",
+      "Custom Cabinetry, Built-Ins, and Flex Rooms": "/cabinet-installation-services-in-worldwide",
       "Decks, Fences, and Outdoor Living": "/services/decks-fences-outdoor-living",
       "Handyman Repairs and Property Improvements": "/services#handyman-repairs-and-home-improvements"
     },
@@ -832,7 +832,7 @@
       },
       {
         "match": "custom cabinetry and built-ins",
-        "href": "/custom-cabinetry-built-ins",
+        "href": "/cabinet-installation-services-in-worldwide",
         "within": "Explore custom cabinetry and built-ins"
       },
       {

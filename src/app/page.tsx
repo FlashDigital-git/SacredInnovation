@@ -1,15 +1,20 @@
+import type { Metadata } from "next";
 import HeroScrollytelling from "@/components/HeroScrollytelling";
 import ScrollReveal from "@/components/ScrollReveal";
+import HomeContent, { home, homeFaq } from "@/components/pages/home/HomeContent";
 import SacredFooter from "@/components/sections/SacredFooter";
-import CostSection from "@/components/sections/CostSection";
-import EstimateCtaSection from "@/components/sections/EstimateCtaSection";
-import FaqSection from "@/components/sections/FaqSection";
-import ProcessSection from "@/components/sections/ProcessSection";
-import ServiceAreaSection from "@/components/sections/ServiceAreaSection";
-import ServicesSection from "@/components/sections/ServicesSection";
-import WhySacredSection from "@/components/sections/WhySacredSection";
 import seo from "@/content/seo.json";
 import { brand, contact } from "@/lib/brand";
+/* The section layouts below the hero are the ones the guide pages use; their
+   styles live with those pages' route group, so the home page loads them too. */
+import "./(pages)/pages.css";
+import "./(pages)/guide.css";
+
+/* Title and description come from the root layout (the document's meta title
+   and description); the document's primary keyword is the page's keyword. */
+export const metadata: Metadata = {
+  keywords: [home.meta.keyword],
+};
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -17,7 +22,7 @@ const jsonLd = {
   name: brand.legalName,
   alternateName: brand.name,
   slogan: brand.signature,
-  description: seo.meta.description,
+  description: home.meta.description,
   telephone: contact.phoneE164,
   foundingDate: "2024-03-12",
   address: {
@@ -28,9 +33,16 @@ const jsonLd = {
   },
   areaServed: seo.serviceArea.cities.map((name) => ({ "@type": "City", name })),
   founder: { "@type": "Person", name: "Joshua Woolever" },
-  makesOffer: seo.services.items.map((s) => ({
-    "@type": "Offer",
-    itemOffered: { "@type": "Service", name: s.title, description: s.body },
+};
+
+/* The FAQ section's questions and answers, word for word. */
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: homeFaq().map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
   })),
 };
 
@@ -41,22 +53,20 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
 
       <ScrollReveal />
 
       <main id="story">
-        {/* Finalised — do not modify. */}
+        {/* The scroll-driven frame sequence, with the document's H1. */}
         <HeroScrollytelling />
 
-        {/* Below the fold: every section below is a server component, so none
-            of it ships JavaScript that could compete with the hero canvas. */}
-        <ServicesSection />
-        <WhySacredSection />
-        <ProcessSection />
-        <CostSection />
-        <ServiceAreaSection />
-        <FaqSection />
-        <EstimateCtaSection />
+        {/* The rest of the document, word for word (src/content/home.json,
+            checked by `npm run verify:home`). */}
+        <HomeContent />
       </main>
 
       <SacredFooter />

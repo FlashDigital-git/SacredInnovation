@@ -1,7 +1,7 @@
 /**
  * Verbatim copy guard.
  *
- * copy/hero.json holds the client-supplied hero strings exactly as given.
+ * copy/hero.json holds the client-supplied action labels exactly as given.
  * This asserts each one appears character-for-character in src/lib/brand.ts,
  * so a stray reflow, smart quote or "small wording improvement" fails loudly
  * instead of shipping.
@@ -17,8 +17,6 @@ const ref = JSON.parse(readFileSync(join(root, "copy/hero.json"), "utf8"));
 const source = readFileSync(join(root, "src/lib/brand.ts"), "utf8");
 
 const expected = [
-  ["headline", ref.headline],
-  ...ref.paragraphs.map((p, i) => [`paragraphs[${i}]`, p]),
   ["primaryCta", ref.primaryCta],
   ["phoneCta", ref.phoneCta],
   ["phoneHref", ref.phoneHref],

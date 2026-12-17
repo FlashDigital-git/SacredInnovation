@@ -36,7 +36,7 @@ const PREFERRED: Record<GuideKind, readonly Bg[]> = {
   checklist: ["linen", "paper"],
 };
 
-function layout(sections: readonly GuideSection[]) {
+export function layout(sections: readonly GuideSection[]) {
   let prev: Bg = "linen"; // section 02, the opening copy
   let prose = 0;
   return sections.map((section) => {
@@ -45,7 +45,7 @@ function layout(sections: readonly GuideSection[]) {
     prev = bg;
     // Prose with a photo alternates its side, so two in a row don't match.
     const flip = section._kind === "prose" && section._images?.length ? prose++ % 2 === 1 : false;
-    return { section, bg, flip, id: sectionId(section.heading) };
+    return { section, bg, flip, id: section._id ?? sectionId(section.heading) };
   });
 }
 
